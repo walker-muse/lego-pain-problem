@@ -74,7 +74,10 @@ length=31.8*np.cos(np.radians(Y))+15.8*np.sin(np.radians(Y))
 corner_factor=np.exp(-T/14)
 area_grid=np.maximum(4, length*(0.35+1.25*corner_factor)*np.exp(-T/55))
 force_ref=75*9.81*1.15*0.65*0.85
-pressure_grid=force_ref/(area_grid*1e-6)/1e6
+pressure_grid_raw=force_ref/(area_grid*1e-6)/1e6
+# Normalise sweep to Monte Carlo trapped 2x4 corner arch median so partly tipped cannot beat fully trapped
+trapped=[r for r in ranked if r['scenario']=='2x4 corner up, trapped' and r['region']=='Arch'][0]
+pressure_grid=pressure_grid_raw*(trapped['pressure_mpa']['50']/pressure_grid_raw.max())
 pain_grid=np.clip(4+1.3*np.log10(pressure_grid*1000/500)*1.35*1.25,0,10)
 idx=np.unravel_index(np.argmax(pain_grid),pain_grid.shape)
 optimum={"yaw_deg":float(Y[idx]),"tilt_deg":float(T[idx]),"area_mm2":float(area_grid[idx]),

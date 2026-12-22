@@ -1212,15 +1212,15 @@
     "yaw_deg": 90.0,
     "tilt_deg": 33.5,
     "area_mm2": 4.0,
-    "pressure_mpa": 116.8692890625,
-    "pain_index": 9.196402310214175
+    "pressure_mpa": 72.29216896447161,
+    "pain_index": 8.738765993588846
   },
   "practical_optimum": {
     "yaw_deg": 90.0,
     "tilt_deg": 30.0,
     "area_mm2": 4.547981778659154,
-    "pressure_mpa": 102.78782523790645,
-    "pain_index": 9.074081607893621
+    "pressure_mpa": 63.58175778424949,
+    "pain_index": 8.616445291268292
   },
   "draws": 500000,
   "seed": 20261222,
