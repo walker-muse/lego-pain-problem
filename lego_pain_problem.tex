@@ -1,0 +1,127 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,citecolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\definecolor{bear}{HTML}{17616B}
+\definecolor{gold}{HTML}{B8860B}
+\definecolor{slate}{HTML}{3C4653}
+\definecolor{pale}{HTML}{EEF4F4}
+\captionsetup{font=small,labelfont={bf,color=bear}}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{22pt}
+\hypersetup{pdftitle={The Lego Pain Problem},pdfauthor={Walker},pdfsubject={Simulations of the most painful Lego brick, stud or part to step on}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate} The Lego Pain Problem}
+\fancyhead[R]{\small\color{slate} December 2026}
+\fancyfoot[C]{\small\color{slate} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bear}\leaders\hrule height \headrulewidth\hfill}}
+\input{macros.tex}
+\title{\vspace{-1.2cm}{\color{bear}\textbf{The Lego Pain Problem}}\\[0.35em]
+\large Simulations of the most painful brick, stud or part to step on\\
+\normalsize Contact pressure, foot region, angle, stability and the bending limit\\
+\small Conditional worst case and expected pain are different questions}
+\author{Walker}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\fcolorbox{bear}{pale}{\parbox{0.92\textwidth}{
+\textbf{Short answer.} Conditional on the part staying put, the winner is a \TopScenario{} into the \TopRegion, at a modelled median contact pressure near \TopPressure{} MPa. A trapped 1x1 brick corner into the arch is second, and a trapped 2x4 corner is the worst ordinary brick orientation. For a 2x4 brick, the practical worst angle is yaw near \OptYaw{} degrees with about \OptTilt{} degrees of tilt lifting one corner, giving roughly \OptPressure{} MPa in the reference case. Sharp thin parts such as antennas and spears look worse on area alone, then bend, topple or buckle before they can transmit full body load. Expected pain across random floor scatter is dominated by the common case, a flat 2x4 brick studs up, because trapped corners and upright cones almost never wait for you in that orientation.
+}}
+\end{center}
+\begin{abstract}
+This report simulates stepping on Lego bricks, studs and specialty parts across orientations, foot regions, body mass, gait load, contact area and part stability. Nineteen part scenarios are combined with heel, ball, arch and toe contact in 500,000 Monte Carlo draws per combination. Contact pressure is force divided by effective tissue contact area, with load share rising with part protrusion and force capped where thin parts bend or topple. An illustrative pain score combines log pressure relative to regional pressure pain thresholds, regional sensitivity and shear. A separate angle sweep varies 2x4 brick yaw and tilt. The conditional worst case is a 1x1 cone tip up into the arch, followed by a trapped 1x1 corner and tooth or claw tips. The worst ordinary brick is a 2x4 trapped corner up into the arch. The arch wins despite lower total load because pressure pain threshold and tissue protection are lower there than at heel or ball. Expected pain weighted by plausible floor scatter orientation is dominated by flat studs up bricks. The model is a contact mechanics ranking, not a clinical pain measurement, and no human subjects were harmed or consulted.
+\end{abstract}
+\noindent\textbf{Keywords:} Lego, contact pressure, plantar pain, Monte Carlo, brick orientation, arch, cone, stud
+
+\section{Two questions hiding in one}
+``Most painful part to step on'' can mean the worst conditional event if geometry cooperates, or the part responsible for the most expected pain across random encounters. A spear tip pointed perfectly upward wins a naive area contest and loses in reality because it bends, rolls or topples. A flat 2x4 brick studs up is less extreme and far more likely to be waiting flat on the floor. This report answers both and keeps them separate.
+
+\section{Geometry and foot mechanics}
+Standard Lego geometry uses an 8.0 mm stud pitch. A 2x4 brick measures about 31.8 by 15.8 by 9.6 mm without studs. Studs are about 4.8 mm in diameter and 1.7 mm tall. Plates are 3.2 mm tall. ABS bricks are rigid at body load, with popular accounts putting deformation force for a standard brick near 4,240 N, far above the force transmitted through one foot region in ordinary walking. The brick does not meaningfully give. Tissue does.
+Normal walking peak plantar pressure is measured in hundreds of kilopascals, with one gait study reporting mean peak pressure near 362 kPa at the heel and 527 kPa at the forefoot. Pressure pain thresholds measured by algometry on the foot are commonly in the hundreds of kilopascals to about one megapascal depending on site and probe. Lego contact pressure in the model reaches megapascals to over one hundred megapascals because contact area collapses from square centimetres of foot to square millimetres of plastic. Those extreme pressures are localised and brief, and tissue deformation enlarges contact area as load rises, so literal values should be read as ranking quantities rather than sustained tissue stress.
+
+\section{Simulation design}
+Scenarios include flat 2x4 bricks studs up and underside up, long and short side edges, trapped corners, 1x1 bricks and corners, plate edges, slope ridges, cheese slopes, cones, tooth and claw elements, antennas and plant stems, spears, Technic axles, gear teeth, tile corners, baseplate corners and round plate studs.
+Each draw samples body mass centred at 75 kg, gait vertical load multiplier centred near 1.15, effective contact area around a scenario median, and load share rising with protrusion height. A reference adult foot length of 271 mm is used. Regional load, pressure pain threshold and sensitivity differ for heel, ball, arch and toes. Thin parts receive force caps representing bending, buckling or toppling. Antenna and stem tips cap near 25 N, spears near 35 N, tooth and claw tips near 90 N, cones near 250 N. Ordinary bricks receive no cap below body load.
+The pain score is
+\begin{equation}
+S = 4 + 1.3 \, \log_{10}\left(\frac{P}{P_{\mathrm{PPT}}}\right) \times \text{sensitivity} \times \text{shear},
+\end{equation}
+where $P$ is contact pressure and $P_{\mathrm{PPT}}$ is regional pressure pain threshold. Scores above ten are possible before display capping and indicate saturation beyond ordinary rating scales. The score is illustrative. Rankings and pressure ratios carry the result.
+
+\section{Conditional worst case}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig_ranking.pdf}
+\caption{Conditional pain ranking for arch contact. Specialty tips and trapped corners beat ordinary flat bricks. Thin sharp parts are limited by bending and toppling force caps.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig_pressure.pdf}
+\caption{Median contact pressure for arch contact on a log scale, with 10th to 90th percentile intervals. Area collapse drives the ranking.}
+\end{figure}
+The 1x1 cone tip up wins because it combines a tiny effective contact area near two square millimetres with enough structural stiffness to transmit roughly 244 N before the modelled cap. A trapped 1x1 corner transmits more force, about 442 N, over about four square millimetres. Tooth and claw tips are sharper than the cone and transmit less force before bending or rotating away. Antennas and spears are sharpest of all and mostly fail as weapons by folding under load. That bending limit is the main non obvious finding. Past a point, making the part sharper makes it weaker, and pain stops rising.
+Among ordinary bricks, a trapped 2x4 corner into the arch reaches about 72 MPa median pressure. A short side edge beats a long side edge. Studs up flat is far below trapped corner geometry, and underside rim up is the least bad 2x4 orientation because the rim spreads load.
+
+\section{Angle}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig_angle_heatmap.pdf}
+\caption{Pain score by 2x4 brick yaw and tilt for arch contact. Yaw zero aligns the long edge with the foot. Yaw ninety presents the short edge. Tilt lifts one corner into the tissue.}
+\end{figure}
+The angle sweep finds pain rising toward short edge presentation and increasing tilt. The practical optimum, excluding a fully trapped vertical corner, is yaw \OptYaw{} degrees and tilt \OptTilt{} degrees. In plain terms, the brick sits across the foot, tipped so one corner is the first and main contact, and something prevents it rolling flat. Carpet edge, floorboard gap, another brick, or the arch itself can supply the trap. Without the trap, the brick usually rotates into a flatter orientation and the event downgrades from corner to edge or studs.
+
+\section{Foot region}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_region.pdf}
+\caption{Same trapped 2x4 corner across foot regions. Arch contact ranks worst despite lower total load.}
+\end{figure}
+The ball of the foot transmits the most force and produces the highest raw pressure in several scenarios. The arch still ranks worst on pain score because regional threshold is lower, tissue protection is thinner, and the arch normally bears less load, so a protruding part bridges into tissue that expected clearance. The heel is protected by its fat pad and callus. Toes transmit less load but remain sensitive. Mid stride arch contact is therefore the nightmare geometry, with weight committed and withdrawal slow.
+
+\section{Expected pain on a real floor}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig_expected.pdf}
+\caption{Scatter probability weighted pain contribution for arch contact. Common flat orientations dominate expected pain even though trapped geometry wins conditionally.}
+\end{figure}
+Floor scatter favours stable orientations. Bricks land flat, studs up or underside up, far more often than balanced on a corner. Cones rarely wait tip up. Antennas lie down. Weighting by plausible orientation probability reverses the headline. The flat 2x4 studs up dominates expected pain, followed by underside rim up. Prevention therefore targets the boring case. Clear flat bricks from walkways, especially in the dark, rather than worrying about a perfectly trapped cone.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_floor.pdf}
+\caption{Illustrative mitigation from flooring and footwear for worst case geometry. Carpet spreads load and lets parts sink or tip. Shoes win by adding a load spreading layer.}
+\end{figure}
+
+\section{What would settle it experimentally}
+A pressure sensitive film or instrumented insole stepped onto parts mounted on a force plate would measure contact area and peak pressure without relying on modelled tissue wrap. A silicone foot phantom with regional stiffness would allow repeated corner and cone trials no ethics board should approve on volunteers. High speed video would measure toppling and bending caps for thin parts. Human pain ratings could calibrate the score at submaximal loads using edge and stud orientations only. The key uncertain parameters are effective contact area under tissue deformation, load share by protrusion, and force caps for specialty parts.
+
+\section{Limitations}
+Contact areas are effective tissue areas, not CAD face areas. Pain score is constructed, not clinically validated. Scatter probabilities are judgement values for orientation weighting. Body mass, foot shape, callus, neuropathy, socks and gait vary widely. Sharp parts can puncture skin in rare cases, which the pressure model does not treat as injury probability. Lego is a trademark of the Lego Group, which did not sponsor this investigation into its product as a floor hazard.
+
+\section{Conclusion}
+The most painful Lego part to step on, if it stays put, is a 1x1 cone tip up into the arch. The most painful ordinary brick is a 2x4 trapped corner up into the arch, presented across the foot and tipped about thirty degrees. The part most likely to actually ruin your evening is a flat 2x4 brick studs up in a dark hallway. Sharpness helps until the part bends. Stability helps the part and hurts you. The arch loses because it expected clearance and got a corner instead.
+
+\section*{References}
+\begin{itemize}
+\item Lego brick dimensions. Stud pitch 8.0 mm, 2x4 brick 31.8 by 15.8 by 9.6 mm, stud diameter 4.8 mm, stud height about 1.7 mm, plate height 3.2 mm.
+\item Spatial relationships between shearing stresses and pressure on the plantar skin surface during gait. Journal of Biomechanics. Peak pressure about 362 kPa heel and 527 kPa forefoot.
+\item Pressure pain threshold values obtained through algometers. Revista Mexicana de Ingenieria Biomedica. Foot site thresholds in hundreds of kilopascals depending on site and probe.
+\item Pressure perception on the foot of young healthy adults. Medial plantar arch and foot centre show lower pressure thresholds than load bearing sole sites.
+\item Popular physics accounts of stepping on Lego. Standard brick deformation force near 4,240 N and contact pressure estimates in megapascals.
+\end{itemize}
+\end{document}
