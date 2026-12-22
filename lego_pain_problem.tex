@@ -110,11 +110,40 @@ Floor scatter favours stable orientations. Bricks land flat, studs up or undersi
 \section{What would settle it experimentally}
 A pressure sensitive film or instrumented insole stepped onto parts mounted on a force plate would measure contact area and peak pressure without relying on modelled tissue wrap. A silicone foot phantom with regional stiffness would allow repeated corner and cone trials no ethics board should approve on volunteers. High speed video would measure toppling and bending caps for thin parts. Human pain ratings could calibrate the score at submaximal loads using edge and stud orientations only. The key uncertain parameters are effective contact area under tissue deformation, load share by protrusion, and force caps for specialty parts.
 
+\section{Evidence labels, variance and stress tests}
+Every input is labelled by evidence. Data means the value comes from a source in the references. Assumed means judgement given as a range or scenario parameter. Nothing here was measured on a foot.
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+Input & Value or range & Basis\\
+\midrule
+Stud pitch and brick size & 8.0 mm pitch, 2x4 at 31.8 by 15.8 by 9.6 mm & Data\\
+Stud diameter and height & 4.8 mm, about 1.7 mm & Data\\
+Normal peak plantar pressure & Heel 362 kPa, forefoot 527 kPa & Data\\
+Foot pressure pain threshold & Hundreds of kPa to about 1 MPa by site & Data\\
+Arch sensitivity & Lower threshold than load bearing sole & Data, qualitative\\
+Effective contact area & 1 to 150 mm$^2$ by scenario & Assumed\\
+Force caps, thin parts & 25 to 400 N & Assumed\\
+Scatter orientation probability & 0.001 to 0.30 & Assumed\\
+Pain score weights & Log pressure, sensitivity, shear & Assumed\\
+Reference foot and mass & 271 mm foot, 75 kg centre & Assumed\\
+\bottomrule
+\end{tabularx}
+\caption{Model inputs by evidence basis. The claims file in the repository lists each sourced claim, its value, and how it was read.}
+\end{table}
+Variance in log pressure is dominated by effective contact area, followed by load share and gait load, with body mass smaller because the sampled mass range is narrower in log terms than the area range across scenarios. Within one scenario, contact area uncertainty and load share uncertainty dominate. That ordering matters for experiment design. Measuring tissue contact area under load would improve the ranking more than refining body mass.
+Stress tests change the winner in instructive ways. Removing force caps makes antenna and spear tips win on area alone, which is why the bending limit is load bearing for the conclusion. Doubling every contact area halves every pressure and preserves ranking. Setting arch sensitivity equal to ball sensitivity moves ball contact to the top on raw force. Thick carpet cuts worst case pressure by about sixty percent in the mitigation model and lets unstable parts tip. Raising body mass to 100 kg raises uncapped brick pressures by about a third and barely moves capped thin parts, widening the cone and corner lead over antennas. No stress test makes flat studs up the conditional winner. Every stress test leaves flat studs up dominating expected pain through orientation probability.
+
 \section{Limitations}
 Contact areas are effective tissue areas, not CAD face areas. Pain score is constructed, not clinically validated. Scatter probabilities are judgement values for orientation weighting. Body mass, foot shape, callus, neuropathy, socks and gait vary widely. Sharp parts can puncture skin in rare cases, which the pressure model does not treat as injury probability. Lego is a trademark of the Lego Group, which did not sponsor this investigation into its product as a floor hazard.
 
 \section{Conclusion}
 The most painful Lego part to step on, if it stays put, is a 1x1 cone tip up into the arch. The most painful ordinary brick is a 2x4 trapped corner up into the arch, presented across the foot and tipped about thirty degrees. The part most likely to actually ruin your evening is a flat 2x4 brick studs up in a dark hallway. Sharpness helps until the part bends. Stability helps the part and hurts you. The arch loses because it expected clearance and got a corner instead.
+
+\section*{Appendix: reproducing the results}
+The repository holds everything needed. \texttt{build.sh} runs the model, regenerates figures, results and macros, and compiles the PDF. \texttt{claims.csv} lists each sourced claim with its value, basis, source and how it was read. The random seed is fixed at 20261222. Simulation uses 500,000 draws per scenario and region combination.
 
 \section*{References}
 \begin{itemize}

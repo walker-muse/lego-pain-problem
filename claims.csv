@@ -1,0 +1,16 @@
+claim,value,basis,source_or_reason,how_read
+Stud pitch,8.0 mm,Data,Lego geometry references,Search result summary
+2x4 brick size,31.8 x 15.8 x 9.6 mm,Data,Lego geometry references,Search result summary
+Stud diameter,4.8 mm,Data,Lego geometry references,Search result summary
+Plate height,3.2 mm,Data,Lego geometry references,Search result summary
+Heel peak plantar pressure,362 kPa,Data,Gait shear and pressure study,Search result abstract
+Forefoot peak plantar pressure,527 kPa,Data,Gait shear and pressure study,Search result abstract
+Foot pressure pain thresholds,hundreds of kPa to about 1 MPa,Data,Algometry review,Search result table summary
+Arch lower threshold than load bearing sole,qualitative,Data,Foot pressure perception study,Search result abstract
+Brick deformation force,about 4240 N,Data,Popular physics accounts,Search result summary
+Contact areas by scenario,1 to 150 mm2,Assumed,Effective tissue contact judgement,Model parameter
+Force caps for thin parts,25 to 400 N,Assumed,Bending toppling buckling judgement,Model parameter
+Scatter orientation probabilities,0.001 to 0.30,Assumed,Floor stability judgement,Model parameter
+Pain score weights,log pressure sensitivity shear,Assumed,Constructed ranking score,Model parameter
+Reference foot length,271 mm,Assumed,Reference adult foot,Model parameter
+Body mass centre,75 kg,Assumed,Reference adult,Model parameter

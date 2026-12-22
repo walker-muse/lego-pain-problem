@@ -17,6 +17,8 @@ Expected pain across random floor scatter is dominated by the common case, a fla
 - `lego_model.py` runs the Monte Carlo simulations and generates figures, results and macros.
 - `results.json` contains simulation output.
 - `figures/` contains PDF and PNG figures.
+- `claims.csv` lists each sourced claim with its basis and how it was read.
+- `build.sh` rebuilds model, figures and PDF.
 
 ## Rebuild
 
